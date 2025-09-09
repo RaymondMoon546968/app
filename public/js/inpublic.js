@@ -832,7 +832,7 @@ class HealthNewsApp {
         if (categoryName) {
           // 构建分类页面的URL，使用URL编码处理特殊字符
           const encodedCategoryName = encodeURIComponent(categoryName);
-          const categoryUrl = `./pages/category.html?type=${encodedCategoryName}` + (window.channel ? ('&channel=' + window.channel) : '');
+          const categoryUrl = `pages/category.html?type=${encodedCategoryName}` + (window.channel ? ('&channel=' + window.channel) : '');
           window.location.href = categoryUrl;
         }
       });

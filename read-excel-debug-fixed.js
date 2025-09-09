@@ -2292,11 +2292,14 @@ async function compressWebsiteFiles() {
             { source: 'pages/', dest: 'pages/' },
             { source: 'public/', dest: 'public/' },
             { source: 'theme-applier.js', dest: 'theme-applier.js' },
+            { source: 'theme-applier-fixed.js', dest: 'theme-applier-fixed.js' },
             { source: 'homegg.js', dest: 'homegg.js' },
             { source: 'theme-variables.css', dest: 'theme-variables.css' },
             { source: 'detailgg.js', dest: 'detailgg.js' },
             { source: 'theme-colors.js', dest: 'theme-colors.js' },
-            { source: 'index.html', dest: 'index.html' }
+            { source: 'index.html', dest: 'index.html' },
+            { source: 'detail.html', dest: 'detail.html' },
+            { source: 'detail.js', dest: 'detail.js' }
         ];
         
         let addedCount = 0;
@@ -2393,11 +2396,14 @@ async function compressWebsiteFilesWithHealths() {
             { source: 'pages/', dest: 'pages/' },
             { source: 'public/', dest: 'public/' },
             { source: 'theme-applier.js', dest: 'theme-applier.js' },
+            { source: 'theme-applier-fixed.js', dest: 'theme-applier-fixed.js' },
             { source: 'homegg.js', dest: 'homegg.js' },
             { source: 'theme-variables.css', dest: 'theme-variables.css' },
             { source: 'detailgg.js', dest: 'detailgg.js' },
             { source: 'theme-colors.js', dest: 'theme-colors.js' },
-            { source: 'index.html', dest: 'index.html' }
+            { source: 'index.html', dest: 'index.html' },
+            { source: 'detail.html', dest: 'detail.html' },
+            { source: 'detail.js', dest: 'detail.js' }
         ];
         
         let addedCount = 0;
