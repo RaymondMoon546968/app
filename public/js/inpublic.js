@@ -1,6 +1,6 @@
 // 公共JavaScript功能
 
-// 从 detailgg.js 获取的广告配置 - 自动生成于 2025/9/9 12:37:54
+// 从 detailgg.js 获取的广告配置 - 自动生成于 2025/9/9 13:57:09
 window.bannerAdList = [
   {
     "id": "div-gpt-ad-1756867140947-0",
@@ -50,7 +50,7 @@ window.bannerAdList = [
 ];
 console.log('📋 已加载 ' + window.bannerAdList.length + ' 个广告配置');
 
-// 从 homegg.js 获取的首页广告配置 - 自动生成于 2025/9/9 12:37:54
+// 从 homegg.js 获取的首页广告配置 - 自动生成于 2025/9/9 13:57:09
 window.bannerAdListbyhome = [
   {
     "id": "div-gpt-ad-1756867109173-0",
@@ -817,7 +817,7 @@ class HealthNewsApp {
         const articleId = card.dataset.id;
         // 直接跳转到详情页
         if (articleId) {
-          const detailUrl = `detail.html?id=${articleId}` + (window.channel ? ('&channel=' + window.channel) : '');
+          const detailUrl = `./detail.html?id=${articleId}` + (window.channel ? ('&channel=' + window.channel) : '');
           window.location.href = detailUrl;
         }
       });
@@ -832,7 +832,7 @@ class HealthNewsApp {
         if (categoryName) {
           // 构建分类页面的URL，使用URL编码处理特殊字符
           const encodedCategoryName = encodeURIComponent(categoryName);
-          const categoryUrl = `pages/category.html?type=${encodedCategoryName}` + (window.channel ? ('&channel=' + window.channel) : '');
+          const categoryUrl = `./pages/category.html?type=${encodedCategoryName}` + (window.channel ? ('&channel=' + window.channel) : '');
           window.location.href = categoryUrl;
         }
       });
@@ -918,7 +918,7 @@ class HealthNewsApp {
     recommendedCards.forEach(card => {
       card.addEventListener('click', (e) => {
         const articleId = card.dataset.id;
-        window.location.href = `/detail.html?id=${articleId}` + (window.channel ? ('&channel=' + window.channel) : '');
+        window.location.href = `./detail.html?id=${articleId}` + (window.channel ? ('&channel=' + window.channel) : '');
       });
     });
   }
