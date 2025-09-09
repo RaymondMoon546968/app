@@ -1,0 +1,21 @@
+{
+  "name": "info2",
+  "version": "1.0.0",
+  "description": "一个现代化的健康新闻网站，提供最新的健康资讯、美容养生、医疗护理等专业内容。",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "archiver": "^7.0.1",
+    "axios": "^1.11.0",
+    "canvas": "^3.2.0",
+    "fs-extra": "^11.3.1",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "sharp": "^0.34.3"
+  }
+}
