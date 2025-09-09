@@ -324,7 +324,7 @@ footer {
   width: 100%;
   padding: 12px 20px;
   padding-right: 50px;
-  border: 2px solid #746097;
+  border: 2px solid var(--primary-background);
   border-radius: 25px;
   font-size: 16px;
   outline: none;
@@ -334,8 +334,8 @@ footer {
 }
 
 .search-input:focus {
-  border-color: #746097;
-  box-shadow: 0 0 0 3px rgba(116, 96, 151, 0.1);
+  border-color: var(--primary-background);
+  box-shadow: 0 0 0 3px var(--primary-background-alpha-10);
 }
 
 .search-input::placeholder {
@@ -411,7 +411,7 @@ footer {
 }
 
 .clear-search-btn {
-  background: #746097;
+  background: var(--primary-background);
   color: white;
   border: none;
   padding: 8px 16px;
@@ -422,7 +422,7 @@ footer {
 }
 
 .clear-search-btn:hover {
-  background: #746097;
+  background: var(--primary-background);
 }
 
 /* 分类栏样式 */
@@ -1884,9 +1884,9 @@ html body .articles-container .article-card .article-content {
   font-weight: 500;
 }
 
-.footer-links a:hover {
+/* .footer-links a:hover {
   color: #746097;
-}
+} */
 
 .footer-copyright {
   color: #fff;
@@ -2357,7 +2357,7 @@ html body .articles-container .article-card .article-content {
 .search-back-btn {
   background: none;
   border: none;
-  color: #746097;
+  color: var(--primary-background);
   cursor: pointer;
   padding: 8px;
   border-radius: 50%;

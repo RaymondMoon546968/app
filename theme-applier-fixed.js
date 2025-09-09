@@ -148,6 +148,10 @@ class ThemeApplier {
         // 更新 CSS 变量
         document.documentElement.style.setProperty('--primary-background', themeColor);
         
+        // 设置带透明度的CSS变量
+        const rgbaColor = this.hexToRgba(themeColor, 0.1);
+        document.documentElement.style.setProperty('--primary-background-alpha-10', rgbaColor);
+        
         return appliedCount;
     }
 
@@ -223,6 +227,29 @@ class ThemeApplier {
         }
         
         return this.applyThemeColor(newColor);
+    }
+
+    /**
+     * 将十六进制颜色转换为RGBA格式
+     * @param {string} hex - 十六进制颜色值，如 '#ff0000' 或 'ff0000'
+     * @param {number} alpha - 透明度值，0-1之间
+     * @returns {string} RGBA颜色字符串
+     */
+    hexToRgba(hex, alpha) {
+        // 移除 # 号（如果存在）
+        hex = hex.replace('#', '');
+        
+        // 如果是3位短格式，转换为6位
+        if (hex.length === 3) {
+            hex = hex.split('').map(char => char + char).join('');
+        }
+        
+        // 解析RGB值
+        const r = parseInt(hex.substr(0, 2), 16);
+        const g = parseInt(hex.substr(2, 2), 16);
+        const b = parseInt(hex.substr(4, 2), 16);
+        
+        return `rgba(${r}, ${g}, ${b}, ${alpha})`;
     }
 }
 
