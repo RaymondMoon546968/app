@@ -1174,6 +1174,9 @@ function generateScriptTagsFromDetailGG() {
         // 新增：将 bannerAdList 写入到 public/js/inpublic.js 的顶部
         updateInpublicJSWithBannerAdList(adLists.bannerAdList);
         
+        // 新增：将 homegg.js 中的 bannerAdList 写入到 public/js/inpublic.js 作为 bannerAdListbyhome
+        updateInpublicJSWithHomeBannerAdList();
+        
         console.log('✅ script 标签生成和插入完成！');
         
     } catch (error) {
@@ -2744,6 +2747,194 @@ console.log('📋 已加载 ' + window.bannerAdList.length + ' 个广告配置')
         
     } catch (error) {
         console.error('❌ 更新 public/js/inpublic.js 失败:', error.message);
+    }
+}
+
+// 新增：将 homegg.js 中的 bannerAdList 更新到 public/js/inpublic.js
+function updateInpublicJSWithHomeBannerAdList() {
+    console.log('\n========== 开始从 homegg.js 读取 bannerAdList 并更新到 inpublic.js ==========');
+    
+    const homeggPath = './homegg.js';
+    const inpublicJSPath = './public/js/inpublic.js';
+    
+    // 检查 homegg.js 是否存在
+    if (!fs.existsSync(homeggPath)) {
+        console.warn('⚠️  homegg.js 文件不存在，跳过 bannerAdListbyhome 更新');
+        return;
+    }
+    
+    // 检查 inpublic.js 是否存在
+    if (!fs.existsSync(inpublicJSPath)) {
+        console.warn('⚠️  public/js/inpublic.js 文件不存在，跳过 bannerAdListbyhome 更新');
+        return;
+    }
+    
+    try {
+        // 读取 homegg.js 文件内容
+        let homeggContent = fs.readFileSync(homeggPath, 'utf8');
+        console.log('✅ 成功读取 homegg.js 文件');
+        
+        // 解析 bannerAdList 数组
+        const homeBannerAdList = extractBannerAdListFromJS(homeggContent);
+        
+        if (!homeBannerAdList || homeBannerAdList.length === 0) {
+            console.warn('⚠️  homegg.js 中未找到 bannerAdList 或数组为空');
+            return;
+        }
+        
+        console.log(`📊 从 homegg.js 找到 ${homeBannerAdList.length} 个横幅广告位配置`);
+        
+        // 读取现有 inpublic.js 文件内容
+        let inpublicContent = fs.readFileSync(inpublicJSPath, 'utf8');
+        console.log('✅ 成功读取 public/js/inpublic.js 文件');
+        
+        // 生成 bannerAdListbyhome 的 JavaScript 代码
+        const bannerAdListByHomeCode = `// 从 homegg.js 获取的首页广告配置 - 自动生成于 ${new Date().toLocaleString()}
+window.bannerAdListbyhome = ${JSON.stringify(homeBannerAdList, null, 2)};
+console.log('🏠 已加载 ' + window.bannerAdListbyhome.length + ' 个首页广告配置');
+
+`;
+        
+        // 清除已有的 window.bannerAdListbyhome 定义
+        console.log('🧹 正在清除已有的 window.bannerAdListbyhome 定义...');
+        
+        const firstBannerByHomeIndex = inpublicContent.indexOf('window.bannerAdListbyhome');
+        
+        if (firstBannerByHomeIndex !== -1) {
+            console.log('📍 找到现有的 window.bannerAdListbyhome，准备清除...');
+            
+            // 找到这个定义之前的注释开始位置
+            let startIndex = firstBannerByHomeIndex;
+            let lines = inpublicContent.substring(0, firstBannerByHomeIndex).split('\n');
+            
+            // 向前查找注释行
+            for (let i = lines.length - 1; i >= 0; i--) {
+                const line = lines[i].trim();
+                if (line.startsWith('// 从 homegg.js 获取的首页广告配置')) {
+                    // 找到注释开始位置
+                    startIndex = inpublicContent.indexOf(line);
+                    break;
+                }
+            }
+            
+            // 从开始位置截取到后面，然后找到下一个重要代码块
+            const afterStartContent = inpublicContent.substring(startIndex);
+            
+            // 查找下一个重要代码的位置（函数、类、注释等）
+            const patterns = [
+                /\n\/\/[^/]/,  // 下一个注释
+                /\nfunction\s/,  // 函数定义
+                /\nclass\s/,     // 类定义
+                /\ndocument\./,  // document 调用
+                /\nwindow\.(?!bannerAdListbyhome)/,  // 其他 window 属性
+                /\n[a-zA-Z_$][a-zA-Z0-9_$]*\s*\(/,  // 函数调用
+                /\n[a-zA-Z_$][a-zA-Z0-9_$]*\s*=/   // 变量赋值
+            ];
+            
+            let endIndex = afterStartContent.length;
+            for (const pattern of patterns) {
+                const match = afterStartContent.match(pattern);
+                if (match && match.index < endIndex) {
+                    endIndex = match.index;
+                }
+            }
+            
+            // 清除从开始到结束的所有内容
+            const beforeContent = inpublicContent.substring(0, startIndex);
+            const afterContent = afterStartContent.substring(endIndex);
+            
+            inpublicContent = beforeContent + afterContent;
+            
+            // 清理多余的空行
+            inpublicContent = inpublicContent.replace(/\n\s*\n\s*\n+/g, '\n\n');
+            
+            console.log('✅ 清除完成');
+        } else {
+            console.log('ℹ️  没有找到现有的 window.bannerAdListbyhome 定义');
+        }
+        
+        // 在 window.bannerAdList 之后插入新的 bannerAdListbyhome 定义
+        const consoleLogText = "console.log('📋 已加载 ' + window.bannerAdList.length + ' 个广告配置');";
+        const consoleLogIndex = inpublicContent.indexOf(consoleLogText);
+        
+        if (consoleLogIndex !== -1) {
+            // 找到console.log行，在其后插入
+            const insertIndex = inpublicContent.indexOf('\n', consoleLogIndex) + 1;
+            inpublicContent = inpublicContent.substring(0, insertIndex) + '\n' + bannerAdListByHomeCode + inpublicContent.substring(insertIndex);
+            console.log('✅ 在 console.log 行之后插入了 bannerAdListbyhome');
+        } else {
+            // 如果没找到console.log，就尝试在window.bannerAdList定义后插入
+            const bannerAdListStartIndex = inpublicContent.indexOf('window.bannerAdList');
+            if (bannerAdListStartIndex !== -1) {
+                // 找到 window.bannerAdList 的结束位置
+                const afterBannerAdList = inpublicContent.substring(bannerAdListStartIndex);
+                const arrayEndMatch = afterBannerAdList.match(/\];/);
+                if (arrayEndMatch) {
+                    const arrayEndIndex = bannerAdListStartIndex + afterBannerAdList.indexOf(arrayEndMatch[0]) + arrayEndMatch[0].length;
+                    const insertIndex = inpublicContent.indexOf('\n', arrayEndIndex) + 1;
+                    inpublicContent = inpublicContent.substring(0, insertIndex) + '\n' + bannerAdListByHomeCode + inpublicContent.substring(insertIndex);
+                    console.log('✅ 在 window.bannerAdList 数组之后插入了 bannerAdListbyhome');
+                } else {
+                    console.log('⚠️  无法找到 window.bannerAdList 数组的结束位置');
+                    inpublicContent = bannerAdListByHomeCode + '\n' + inpublicContent;
+                    console.log('⚠️  已在文件开头插入 bannerAdListbyhome');
+                }
+            } else {
+                // 最后的回退方案：在文件开头插入
+                console.log('⚠️  无法找到合适的插入位置，将在文件开头插入');
+                inpublicContent = bannerAdListByHomeCode + '\n' + inpublicContent;
+            }
+        }
+        
+        // 写回文件
+        fs.writeFileSync(inpublicJSPath, inpublicContent, 'utf8');
+        
+        console.log(`✅ 成功更新 public/js/inpublic.js，添加了 ${homeBannerAdList.length} 个首页广告配置`);
+        console.log(`📍 配置已添加到文件中作为 window.bannerAdListbyhome`);
+        
+    } catch (error) {
+        console.error('❌ 更新 public/js/inpublic.js 的 bannerAdListbyhome 失败:', error.message);
+    }
+}
+
+// 从 JavaScript 内容中提取 bannerAdList 数组
+function extractBannerAdListFromJS(jsContent) {
+    try {
+        // 提取 bannerAdList
+        const bannerAdListMatch = jsContent.match(/const bannerAdList = \[([\s\S]*?)\];/);
+        
+        if (bannerAdListMatch) {
+            const arrayContent = bannerAdListMatch[1];
+            const objectMatches = arrayContent.match(/\{[\s\S]*?\}/g);
+            
+            if (objectMatches) {
+                const bannerAdList = [];
+                
+                objectMatches.forEach(objStr => {
+                    try {
+                        // 清理对象字符串，确保属性名有引号
+                        let cleanObjStr = objStr
+                            .replace(/(\w+):/g, '"$1":')  // 属性名加引号
+                            .replace(/'/g, '"')           // 单引号改双引号
+                            .trim();
+                        
+                        const obj = JSON.parse(cleanObjStr);
+                        bannerAdList.push(obj);
+                    } catch (parseError) {
+                        console.warn('⚠️  解析广告对象失败:', objStr.substring(0, 50) + '...');
+                    }
+                });
+                
+                return bannerAdList;
+            }
+        }
+        
+        console.warn('⚠️  未找到有效的 bannerAdList 定义');
+        return [];
+        
+    } catch (error) {
+        console.error('❌ 解析 bannerAdList 失败:', error.message);
+        return [];
     }
 }
 

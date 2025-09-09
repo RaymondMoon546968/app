@@ -1,7 +1,6 @@
 // 公共JavaScript功能
 
-
-// 从 detailgg.js 获取的广告配置 - 自动生成于 2025/9/8 18:36:54
+// 从 detailgg.js 获取的广告配置 - 自动生成于 2025/9/9 12:37:54
 window.bannerAdList = [
   {
     "id": "div-gpt-ad-1756867140947-0",
@@ -50,6 +49,21 @@ window.bannerAdList = [
   }
 ];
 console.log('📋 已加载 ' + window.bannerAdList.length + ' 个广告配置');
+
+// 从 homegg.js 获取的首页广告配置 - 自动生成于 2025/9/9 12:37:54
+window.bannerAdListbyhome = [
+  {
+    "id": "div-gpt-ad-1756867109173-0",
+    "size": [
+      300,
+      250
+    ],
+    "slot": "/23311061561/xsgread.top_1005/xsgread.top_1005_home1",
+    "divId": "div-gpt-ad-1756867109173-0"
+  }
+];
+console.log('🏠 已加载 ' + window.bannerAdListbyhome.length + ' 个首页广告配置');
+
 
 //查看URL参数是否含有channel字段，有的话就设置全局变量channel
 const urlParams = new URLSearchParams(window.location.search);
@@ -685,7 +699,7 @@ class HealthNewsApp {
         </div>
       `;
     }).join('');
-    
+
     articlesGrid.innerHTML = categoriesHtml;
 
     // 绑定文章点击事件
@@ -699,14 +713,32 @@ class HealthNewsApp {
     // 获取除"all"外的所有分类
     const categories = this.categories.filter(cat => cat.id !== 'all');
     
+    // 检查是否存在首页广告配置
+    const hasHomeBannerAds = window.bannerAdListbyhome && window.bannerAdListbyhome.length > 0;
+    let adIndex = 0;
+    
     categoriesContainer.innerHTML = categories.map(category => {
-      // 获取该分类的文章（最多4篇）
-      const categoryArticles = this.getArticlesByCategory(category.id, 4);
+      if (this.getArticlesByCategory(category.id, 4).length === 0) return '';
       
-      if (categoryArticles.length === 0) return '';
+      // 获取当前分类的广告配置（循环使用广告列表）
+      let adHtml = '';
+      if (hasHomeBannerAds) {
+        const ad = window.bannerAdListbyhome[adIndex % window.bannerAdListbyhome.length];
+        adHtml = `
+          <div id="${ad.id}" class="ad-slot">
+            <script>
+              window.googletag.cmd.push(function() {
+                window.googletag.display('${ad.id}');
+              });
+            </script>
+          </div>
+        `;
+        adIndex++;
+      }
       
       return `
         <div class="category-section">
+          ${adHtml}
           <div class="category-section-header" data-category="${category.name}" style="cursor: pointer;">
             <div class="category-section-icon">
               ${this.getCategoryIconByType(category.name)}
@@ -714,7 +746,7 @@ class HealthNewsApp {
             <h2 class="category-section-title">${category.name}</h2>
           </div>
           <div class="category-section-articles">
-            ${categoryArticles.map(article => `
+            ${this.getArticlesByCategory(category.id, 4).map(article => `
               <div class="article-card-simple" data-id="${article.id}">
                 <div class="article-image-simple">
                   <img src="${article.img}" alt="${article.title}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
@@ -750,7 +782,7 @@ class HealthNewsApp {
           article.type.toLowerCase().replace(/\s+/g, '-').replace(/[&]/g, '') : '';
         return articleTypeId === categoryId;
       })
-      .sort((a, b) => b.create_time - a.create_time) // 按时间倒序排列
+      .sort(() => Math.random() - 0.5) // 随机排序
       .slice(0, limit);
   }
 
