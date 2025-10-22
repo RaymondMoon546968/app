@@ -1,26 +1,38 @@
-// 自动生成的首页广告配置文件 - 生成时间: 2025/9/9 13:57:09
+// 自动生成的首页广告配置文件 - 生成时间: 2025/10/14 15:44:55
 
 // 横幅广告配置列表
 const bannerAdList = [
   {
-    id: "div-gpt-ad-1756867109173-0",
+    id: "div-gpt-ad-1760165076901-0",
     size: [300, 250],
-    slot: "/23311061561/xsgread.top_1005/xsgread.top_1005_home1",
-    divId: "div-gpt-ad-1756867109173-0"
+    slot: "/23314467909/laotime.top_1003/laotime.top_1003_home1",
+    divId: "div-gpt-ad-1760165076901-0"
+  },
+  {
+    id: "div-gpt-ad-1760165094117-0",
+    size: [300, 250],
+    slot: "/23314467909/laotime.top_1003/laotime.top_1003_home2",
+    divId: "div-gpt-ad-1760165094117-0"
+  },
+  {
+    id: "div-gpt-ad-1760165133088-0",
+    size: [300, 250],
+    slot: "/23314467909/laotime.top_1003/laotime.top_1003_home3",
+    divId: "div-gpt-ad-1760165133088-0"
   }
 ];
 
 // 锚点广告配置列表
 const anchorAdList = [
   {
-    slot: "/23311061561/xsgread.top_1005/xsgread.top_1005_home_anchor"
+    slot: "/23314467909/laotime.top_1003/laotime.top_1003_home_anchor"
   }
 ];
 
 // 插页广告配置列表
 const interstitialAdList = [
   {
-    slot: "/23311061561/xsgread.top_1005/xsgread.top_1005_inter"
+    slot: "/23314467909/laotime.top_1003/laotime.top_1003_inter"
   }
 ];
 

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timer Test</title>
+    <link rel="stylesheet" href="public/style/inpublic.css">
+    <style>
+        body {
+            min-height: 200vh;
+            padding: 20px;
+            background: linear-gradient(to bottom, #f0f0f0, #e0e0e0);
+        }
+        .content {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 50px;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        p {
+            line-height: 1.8;
+            margin-bottom: 15px;
+            color: #666;
+        }
+        .bottom-marker {
+            text-align: center;
+            padding: 40px;
+            background: #667eea;
+            color: white;
+            border-radius: 10px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="content">
+        <h1>Timer Widget Test Page</h1>
+        <p>This is a test page for the task timer widget. Scroll down to the bottom to complete the task.</p>
+        <p>The timer widget in the bottom right corner will count down from 15 seconds.</p>
+        <p>You need to:</p>
+        <ul>
+            <li>Wait for the 15-second countdown to finish</li>
+            <li>Scroll all the way to the bottom of the page</li>
+            <li>Both conditions must be met to complete the task</li>
+        </ul>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+        <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+        <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+        <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+        <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+        <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+        <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+        <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+        <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+        <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+    </div>
+    
+    <div class="bottom-marker">
+        🎯 You've reached the bottom! 🎯
+    </div>
+
+    <!-- Task Timer Widget -->
+    <div class="task-timer-widget" id="taskTimerWidget">
+      <div class="timer-content">
+        <div class="timer-icon">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+            <path d="M12 6V12L16 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="timer-info">
+          <div class="timer-label">Task Time</div>
+          <div class="timer-count" id="timerCount">15s</div>
+        </div>
+        <div class="timer-progress">
+          <svg class="progress-ring" width="30" height="30">
+            <circle class="progress-ring-circle" stroke="currentColor" stroke-width="2" fill="transparent" r="12" cx="15" cy="15"/>
+          </svg>
+          <div class="progress-text" id="progressText">15</div>
+        </div>
+      </div>
+      <div class="scroll-hint" id="scrollHint">
+        <div class="scroll-hint-icon">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 5V19M12 19L19 12M12 19L5 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="scroll-hint-text">Scroll to bottom</div>
+      </div>
+      <div class="task-complete" id="taskComplete" style="display: none;">
+        <div class="complete-icon">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="complete-text">Task Complete!</div>
+        <button class="complete-button" id="completeButton">Continue</button>
+      </div>
+    </div>
+
+    <script>
+        // 独立的计时器脚本用于测试
+        class TaskTimer {
+            constructor() {
+                this.timerDuration = 15;
+                this.currentTime = this.timerDuration;
+                this.isScrolledToBottom = false;
+                this.timerStarted = false;
+                this.timerCompleted = false;
+                
+                this.timerWidget = document.getElementById('taskTimerWidget');
+                this.timerCount = document.getElementById('timerCount');
+                this.progressText = document.getElementById('progressText');
+                this.scrollHint = document.getElementById('scrollHint');
+                this.taskComplete = document.getElementById('taskComplete');
+                this.completeButton = document.getElementById('completeButton');
+                this.progressCircle = document.querySelector('.progress-ring-circle');
+                
+                this.circumference = 2 * Math.PI * 27;
+                this.progressCircle.style.strokeDasharray = `${this.circumference} ${this.circumference}`;
+                this.progressCircle.style.strokeDashoffset = 0;
+                
+                this.init();
+            }
+
+            init() {
+                // 更新圆周计算 (r=12)
+                this.circumference = 2 * Math.PI * 12;
+                this.progressCircle.style.strokeDasharray = `${this.circumference} ${this.circumference}`;
+                this.progressCircle.style.strokeDashoffset = 0;
+                
+                this.startTimer();
+                this.setupScrollDetection();
+                this.completeButton.addEventListener('click', () => this.handleTaskComplete());
+            }
+
+            startTimer() {
+                if (this.timerStarted) return;
+                this.timerStarted = true;
+                
+                this.timerInterval = setInterval(() => {
+                    this.currentTime--;
+                    this.timerCount.textContent = `${this.currentTime}s`;
+                    this.progressText.textContent = this.currentTime;
+                    
+                    const progress = this.currentTime / this.timerDuration;
+                    const offset = this.circumference * (1 - progress);
+                    this.progressCircle.style.strokeDashoffset = offset;
+                    
+                    if (this.currentTime <= 0) {
+                        clearInterval(this.timerInterval);
+                        this.checkTaskCompletion();
+                    }
+                }, 1000);
+            }
+
+            setupScrollDetection() {
+                let scrollTimeout;
+                window.addEventListener('scroll', () => {
+                    clearTimeout(scrollTimeout);
+                    scrollTimeout = setTimeout(() => this.checkIfScrolledToBottom(), 100);
+                });
+            }
+
+            checkIfScrolledToBottom() {
+                const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+                const windowHeight = window.innerHeight;
+                const documentHeight = document.documentElement.scrollHeight;
+                const isAtBottom = (scrollTop + windowHeight) >= (documentHeight - 50);
+                
+                if (isAtBottom && !this.isScrolledToBottom) {
+                    this.isScrolledToBottom = true;
+                    this.scrollHint.classList.add('completed');
+                    this.scrollHint.querySelector('.scroll-hint-text').textContent = 'Scrolled to bottom ✓';
+                    this.checkTaskCompletion();
+                }
+            }
+
+            checkTaskCompletion() {
+                if (this.currentTime <= 0 && this.isScrolledToBottom && !this.timerCompleted) {
+                    this.timerCompleted = true;
+                    this.showTaskComplete();
+                } else if (this.currentTime <= 0 && !this.isScrolledToBottom) {
+                    this.timerWidget.classList.add('timer-warning');
+                    this.scrollHint.classList.remove('completed');
+                    this.scrollHint.querySelector('.scroll-hint-text').textContent = 'Please scroll to bottom!';
+                    this.scrollHint.querySelector('.scroll-hint-text').style.color = '#fbbf24';
+                    this.scrollHint.querySelector('.scroll-hint-icon').style.background = 'rgba(251, 191, 36, 0.3)';
+                    setTimeout(() => this.timerWidget.classList.remove('timer-warning'), 500);
+                }
+            }
+
+            showTaskComplete() {
+                this.timerWidget.querySelector('.timer-content').style.display = 'none';
+                this.scrollHint.style.display = 'none';
+                this.taskComplete.style.display = 'block';
+                this.timerWidget.style.background = 'linear-gradient(135deg, #22c55e 0%, #16a34a 100%)';
+            }
+
+            handleTaskComplete() {
+                alert('Task completed! Redirecting...');
+                // 这里可以跳转到你的目标页面
+                // window.location.href = 'your-target-url';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            new TaskTimer();
+        });
+    </script>
+</body>
+</html>

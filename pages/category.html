@@ -5,32 +5,30 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Categories</title>
     <meta name="description" content="Browse health news by category, find health topics and professional knowledge that interest you">
-    
-    <!-- 立即设置主题色变量，避免过渡效果 -->
+
     <script src="../theme-colors.js"></script>
     <script>
         (function() {
-            // 动态从 theme-colors.js 获取主题色
+
             const themeColor = ThemeColors.primary.background;
             document.documentElement.style.setProperty('--primary-background', themeColor);
         })();
     </script>
-    
+
     <link rel="stylesheet" href="../theme-variables.css">
     <link rel="stylesheet" href="../public/style/inpublic.css">
 </head>
 <body class="category-page">
-    <!-- 头部 -->
+
     <header class="header">
         <div class="header-content">
-            <!-- 返回按钮 -->
+
             <a href="#" class="back-button-header" id="smartBackButton">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
             </a>
 
-            <!-- 侧边菜单按钮 -->
             <button class="sidebar-toggle" id="sidebarToggle">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <circle cx="5" cy="12" r="2" fill="currentColor"/>
@@ -41,23 +39,19 @@
         </div>
     </header>
 
-    <!-- 主要内容 -->
     <main class="page-content">
 
-        <!-- 分类网格 -->
         <div class="category-grid">
-            <!-- 分类卡片将通过JavaScript动态生成 -->
+
         </div>
 
-        <!-- 当前分类文章 -->
         <div class="current-category-articles" id="currentCategoryArticles" style="display: none;">
             <div class="category-section-articles" id="categoryArticlesContainer">
-                <!-- 文章卡片将通过JavaScript动态生成 -->
+
             </div>
         </div>
     </main>
 
-    <!-- 底部 -->
     <footer class="footer">
         <div class="footer-content">
             <div class="footer-links">
@@ -65,12 +59,11 @@
                 <a href="privacy.html">Privacy Policy</a>
             </div>
             <div class="footer-copyright">
-                Copyright © 2025 xsgread.top. All rights reserved.
+                Copyright © 2025 laotime.fun. All rights reserved.
             </div>
         </div>
     </footer>
 
-    <!-- 侧边菜单栏 -->
     <div class="sidebar-menu" id="sidebarMenu">
         <div class="sidebar-content">
             <div class="sidebar-header">
@@ -82,12 +75,11 @@
                 </button>
             </div>
             <div class="sidebar-items">
-                <!-- 主页 -->
+
                 <a href="../index.html" class="sidebar-item" data-page="home">
                     <span>Home</span>
                 </a>
 
-                                 <!-- 分类导航 -->
                  <div class="sidebar-category">
                      <a href="category.html?type=Beauty%20%26%20Wellness" class="sidebar-item" data-page="beauty-wellness">
                          <span>Beauty & Wellness</span>
@@ -112,20 +104,17 @@
         </div>
     </div>
 
-    <!-- 侧边栏遮罩层 -->
     <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
-    <!-- 回到顶部（悬浮按钮） -->
     <button class="back-to-top-btn" id="backToTopBtn" title="Back to Top" aria-label="Back to Top">
         <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <!-- 第一个上箭头 -->
+
             <path d="M7 17L12 12L17 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            <!-- 第二个上箭头 -->
+
             <path d="M7 11L12 6L17 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
     </button>
 
-    <!-- 回到首页（悬浮按钮） -->
     <a class="back-home-btn" href="../index.html" title="Back" aria-label="Back to Home">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M3 9L12 2L21 9V20C21 20.5304 20.7893 21.0391 20.4142 21.4142C20.0391 21.7893 19.5304 22 19 22H5C4.46957 22 3.96086 21.7893 3.58579 21.4142C3.21071 21.0391 3 20.5304 3 20V9Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -135,7 +124,7 @@
 
     <script src="../public/js/inpublic.js"></script>
     <script>
-        // 分类页特定脚本
+
         class CategoryPage {
             constructor() {
                 this.currentCategory = null;
@@ -145,22 +134,21 @@
             }
 
             async init() {
-                // 显示加载状态
+
                 this.showLoadingState();
 
                 await this.loadData();
                 this.setupEventListeners();
 
-                // 检查URL参数，如果有type参数则直接显示文章，否则显示分类
                 const urlParams = new URLSearchParams(window.location.search);
                 const type = urlParams.get('type');
-                console.log('URL type parameter:', type); // 调试信息
-                console.log('All articles:', this.articles.length); // 调试信息
+                console.log('URL type parameter:', type);
+                console.log('All articles:', this.articles.length);
 
                 if (type) {
-                    // 解码URL参数（处理空格和特殊字符）
+
                     const decodedType = decodeURIComponent(type);
-                    console.log('Decoded type:', decodedType); // 调试信息
+                    console.log('Decoded type:', decodedType);
                     this.showArticlesByType(decodedType);
                 } else {
                     this.renderCategories();
@@ -176,7 +164,6 @@
                     try {
                         console.log(`Attempt ${retryCount + 1} to load data...`);
 
-                        // 从db.json加载文章数据 - 修复路径问题
                         const response = await fetch('../public/data/db.json', {
                             method: 'GET',
                             headers: {
@@ -194,7 +181,6 @@
 
                         const data = await response.json();
 
-                        // 验证数据完整性
                         if (!Array.isArray(data) || data.length === 0) {
                             throw new Error('Invalid or empty data received');
                         }
@@ -202,11 +188,9 @@
                         this.articles = data;
                         console.log('Successfully loaded articles:', this.articles.length);
 
-                        // 从文章数据中提取分类
                         this.categories = this.extractCategoriesFromArticles();
                         console.log('Extracted categories:', this.categories);
 
-                        // 缓存数据到localStorage
                         try {
                             localStorage.setItem('cachedArticles', JSON.stringify(data));
                             localStorage.setItem('cachedArticlesTimestamp', Date.now());
@@ -215,7 +199,6 @@
                             console.warn('Failed to cache data:', e);
                         }
 
-                        // 数据加载成功，跳出重试循环
                         break;
 
                     } catch (error) {
@@ -223,14 +206,13 @@
                         console.error(`Error loading data (attempt ${retryCount}):`, error);
 
                         if (retryCount >= maxRetries) {
-                            // 所有重试都失败了
+
                             console.error('All retry attempts failed');
                             this.showError(`Failed to load articles after ${maxRetries} attempts. Please check your connection and refresh the page.`);
 
-                            // 尝试从缓存或备用数据源加载
                             this.loadFallbackData();
                         } else {
-                            // 等待一段时间后重试
+
                             console.log(`Retrying in ${retryCount * 1000}ms...`);
                             await new Promise(resolve => setTimeout(resolve, retryCount * 1000));
                         }
@@ -240,7 +222,6 @@
 
             setupEventListeners() {
 
-                // 搜索功能
                 const searchInput = document.getElementById('searchInput');
                 if (searchInput) {
                     const debouncedSearch = Utils.debounce((query) => {
@@ -252,14 +233,11 @@
                     });
                 }
 
-                // 初始化侧边栏功能
                 this.initSidebar();
 
-                // 绑定智能返回按钮
                 this.bindSmartBackButton();
             }
 
-            // 初始化侧边栏
             initSidebar() {
                 const sidebarToggle = document.getElementById('sidebarToggle');
                 const sidebarMenu = document.getElementById('sidebarMenu');
@@ -284,11 +262,9 @@
                     });
                 }
 
-                // 绑定侧边栏导航事件
                 this.bindSidebarNavigation();
             }
 
-            // 绑定侧边栏导航事件
             bindSidebarNavigation() {
                 const sidebarItems = document.querySelectorAll('.sidebar-item');
 
@@ -296,14 +272,12 @@
                     const href = item.getAttribute('href');
 
                     item.addEventListener('click', (e) => {
-                        e.preventDefault(); // 阻止默认行为
+                        e.preventDefault();
 
-                        // 立即跳转
                         if (href) {
                             window.location.href = href + (window.channel ? ('?channel=' + window.channel) : '');
                         }
 
-                        // 延迟关闭侧边栏，确保跳转优先执行
                         setTimeout(() => {
                             this.closeSidebar();
                         }, 100);
@@ -311,33 +285,31 @@
                 });
             }
 
-            // 打开侧边菜单
             openSidebar() {
                 const sidebarMenu = document.getElementById('sidebarMenu');
                 const sidebarOverlay = document.getElementById('sidebarOverlay');
                 if (sidebarMenu) {
                     sidebarMenu.classList.add('active');
-                    document.body.style.overflow = 'hidden'; // 防止背景滚动
+                    document.body.style.overflow = 'hidden';
                 }
                 if (sidebarOverlay) {
                     sidebarOverlay.classList.add('active');
                 }
-                // 绑定Esc关闭
+
                 this.bindEscToClose();
             }
 
-            // 关闭侧边菜单
             closeSidebar() {
                 const sidebarMenu = document.getElementById('sidebarMenu');
                 const sidebarOverlay = document.getElementById('sidebarOverlay');
                 if (sidebarMenu) {
                     sidebarMenu.classList.remove('active');
-                    document.body.style.overflow = ''; // 恢复背景滚动
+                    document.body.style.overflow = '';
                 }
                 if (sidebarOverlay) {
                     sidebarOverlay.classList.remove('active');
                 }
-                // 解绑Esc
+
                 this.unbindEscToClose();
             }
 
@@ -357,7 +329,6 @@
                 this._escHandler = null;
             }
 
-            // 显示错误信息
             showError(message) {
                 const categoryGrid = document.querySelector('.category-grid');
                 if (categoryGrid) {
@@ -369,25 +340,21 @@
                         </div>
                     `;
 
-                    // 绑定重试按钮事件
                     const retryBtn = categoryGrid.querySelector('.retry-btn');
                     if (retryBtn) {
                         retryBtn.addEventListener('click', () => this.retryLoadData());
                     }
                 }
 
-                // 同时显示在控制台
                 console.error('User-facing error:', message);
             }
 
-            // 重试加载数据
             async retryLoadData() {
                 console.log('User requested retry...');
                 this.showLoadingState();
                 await this.loadData();
             }
 
-            // 显示加载状态
             showLoadingState() {
                 const categoryGrid = document.querySelector('.category-grid');
                 if (categoryGrid) {
@@ -400,11 +367,9 @@
                 }
             }
 
-            // 加载备用数据
             loadFallbackData() {
                 console.log('Loading fallback data...');
 
-                // 尝试从localStorage加载缓存数据
                 const cachedData = localStorage.getItem('cachedArticles');
                 if (cachedData) {
                     try {
@@ -414,7 +379,6 @@
                             this.articles = parsedData;
                             this.categories = this.extractCategoriesFromArticles();
 
-                            // 显示缓存数据提示
                             this.showCacheNotice();
                             return;
                         }
@@ -423,11 +387,9 @@
                     }
                 }
 
-                // 如果没有缓存数据，显示默认分类
                 this.showDefaultCategories();
             }
 
-            // 显示缓存数据提示
             showCacheNotice() {
                 const categoryGrid = document.querySelector('.category-grid');
                 if (categoryGrid) {
@@ -440,18 +402,15 @@
                         </div>
                     `;
 
-                    // 绑定刷新按钮事件
                     const refreshBtn = categoryGrid.querySelector('.refresh-btn');
                     if (refreshBtn) {
                         refreshBtn.addEventListener('click', () => this.refreshData());
                     }
                 }
 
-                // 渲染分类
                 this.renderCategories();
             }
 
-            // 显示默认分类
             showDefaultCategories() {
                 const categoryGrid = document.querySelector('.category-grid');
                 if (categoryGrid) {
@@ -464,7 +423,6 @@
                         </div>
                     `;
 
-                    // 绑定刷新按钮事件
                     const refreshBtn = categoryGrid.querySelector('.refresh-btn');
                     if (refreshBtn) {
                         refreshBtn.addEventListener('click', () => this.refreshData());
@@ -472,14 +430,12 @@
                 }
             }
 
-            // 刷新数据
             async refreshData() {
                 console.log('Refreshing data...');
                 this.showLoadingState();
                 await this.loadData();
             }
 
-            // 从文章数据中提取分类
             extractCategoriesFromArticles() {
                 const categoryMap = new Map();
 
@@ -498,29 +454,24 @@
                 return Array.from(categoryMap.values());
             }
 
-            // 显示特定分类的文章
             showArticlesByType(type) {
-                console.log('Showing articles for type:', type); // 调试信息
+                console.log('Showing articles for type:', type);
 
-                // 确保类型名称已正确解码
                 const decodedType = decodeURIComponent(type);
-                console.log('Final decoded type:', decodedType); // 调试信息
+                console.log('Final decoded type:', decodedType);
 
                 const filteredArticles = this.articles.filter(article => article.type === decodedType);
-                console.log('Filtered articles count:', filteredArticles.length); // 调试信息
-                console.log('Available types in articles:', [...new Set(this.articles.map(a => a.type))]); // 调试信息
+                console.log('Filtered articles count:', filteredArticles.length);
+                console.log('Available types in articles:', [...new Set(this.articles.map(a => a.type))]);
 
                 this.renderArticles(filteredArticles, decodedType);
             }
 
-            // 渲染文章列表
             renderArticles(articles, categoryName) {
-                console.log('Rendering articles for category:', categoryName, 'Count:', articles.length); // 调试信息
+                console.log('Rendering articles for category:', categoryName, 'Count:', articles.length);
 
-                // 隐藏分类网格
                 document.querySelector('.category-grid').style.display = 'none';
 
-                // 显示文章列表区域
                 const articlesSection = document.getElementById('currentCategoryArticles');
                 const articlesContainer = document.getElementById('categoryArticlesContainer');
 
@@ -532,13 +483,10 @@
                     return;
                 }
 
-                // 显示文章列表区域
                 articlesSection.style.display = 'block';
 
-                // 按ID从大到小排序文章
                 const sortedArticles = articles.sort((a, b) => parseInt(b.id) - parseInt(a.id));
 
-                // 渲染文章
                 if (sortedArticles.length === 0) {
                     articlesContainer.innerHTML = `
                         <div class="empty-state">
@@ -570,11 +518,9 @@
 
                 articlesContainer.innerHTML = articlesHTML;
 
-                // 绑定文章点击事件
                 this.bindArticleEvents();
             }
 
-            // 格式化日期
             formatDate(timestamp) {
                 const date = new Date(timestamp * 1000);
                 return date.toLocaleDateString('en-US', {
@@ -605,7 +551,6 @@
                      </div>
                  `).join('');
 
-                // 绑定分类点击事件
                 this.bindCategoryEvents();
             }
 
@@ -614,7 +559,7 @@
                 categoryCards.forEach(card => {
                     card.addEventListener('click', (e) => {
                         const categoryName = card.dataset.category;
-                        console.log('Category card clicked:', categoryName); // 调试信息
+                        console.log('Category card clicked:', categoryName);
                         this.showArticlesByType(categoryName);
                     });
                 });
@@ -644,25 +589,20 @@
                 this.currentCategory = categoryName;
                 const category = this.categories.find(c => c.name === categoryName);
 
-                // 隐藏分类网格
                 document.querySelector('.category-grid').style.display = 'none';
 
-                // 显示文章列表
                 const articlesSection = document.getElementById('currentCategoryArticles');
                 articlesSection.style.display = 'block';
 
-                // 渲染文章
                 this.renderCategoryArticles(categoryName);
             }
 
             showCategories() {
-                // 显示分类网格
+
                 document.querySelector('.category-grid').style.display = 'grid';
 
-                // 隐藏文章列表
                 document.getElementById('currentCategoryArticles').style.display = 'none';
 
-                // 清空搜索
                 const searchInput = document.getElementById('searchInput');
                 if (searchInput) {
                     searchInput.value = '';
@@ -680,7 +620,6 @@
                     articlesToShow = this.articles.filter(article => article.type === categoryName);
                 }
 
-                // 按ID从大到小排序文章
                 articlesToShow.sort((a, b) => parseInt(b.id) - parseInt(a.id));
 
                 if (articlesToShow.length === 0) {
@@ -712,7 +651,6 @@
                      </div>
                  `).join('');
 
-                // 绑定文章点击事件
                 this.bindArticleEvents();
             }
 
@@ -786,7 +724,7 @@
                 const tempDiv = document.createElement('div');
                 tempDiv.innerHTML = text;
                 const plainText = tempDiv.textContent || tempDiv.innerText || '';
-                const avgCharsPerLine = 25; // Estimated average characters per line
+                const avgCharsPerLine = 25;
                 const maxChars = avgCharsPerLine * maxLines;
                 if (plainText.length <= maxChars) {
                     return text;
@@ -804,7 +742,6 @@
                 });
             }
 
-            // 绑定智能返回按钮
             bindSmartBackButton() {
                 const backButton = document.getElementById('smartBackButton');
                 if (backButton) {
@@ -815,68 +752,58 @@
                 }
             }
 
-            // 智能返回逻辑
             handleSmartBack() {
                 const referrer = document.referrer;
                 const currentUrl = window.location.href;
                 const urlParams = new URLSearchParams(currentUrl);
                 const type = urlParams.get('type');
 
-                // 如果有type参数，说明是从首页侧边栏导航过来的
                 if (type) {
-                    // 返回到首页
+
                     window.location.href = '../index.html' + (window.channel ? ('?channel=' + window.channel) : '');
                     return;
                 }
 
-                // 检查referrer，看是从哪里来的
                 if (referrer.includes('index.html') || referrer.includes('localhost') || referrer.includes('127.0.0.1')) {
-                    // 从首页来的，返回到首页
+
                     window.location.href = '../index.html' + (window.channel ? ('?channel=' + window.channel) : '');
                     return;
                 }
 
                 if (referrer.includes('detail.html')) {
-                    // 从详情页来的，返回到详情页
+
                     window.location.href = referrer;
                     return;
                 }
 
-                // 默认返回首页
                 window.location.href = '../index.html' + (window.channel ? ('?channel=' + window.channel) : '');
             }
         }
 
-        // 页面加载完成后初始化
         document.addEventListener('DOMContentLoaded', () => {
-            // 初始化主题应用器
+
             if (typeof ThemeApplier !== 'undefined') {
                 const themeApplier = new ThemeApplier();
                 themeApplier.applyThemeColor();
             }
 
-            // 初始化分类页面
             new CategoryPage();
         });
 
     </script>
 
-    <!-- 主题相关脚本 -->
     <script src="../theme-colors.js"></script>
     <script src="../theme-applier-fixed.js"></script>
     <script src="../test-theme.js"></script>
 
-    <script src="../detailgg.js"></script>
-
-
 </body>
 </html>
     <script>
-        //判断window.channel是否存在，存在将页面所有a标签的href属性中的值加上全局变量window.channel的值 ?channel=window.channel，不存在不做任何操作
+
         if (window.channel) {
             const links = document.querySelectorAll('a');
             links.forEach(link => {
-                // 排除已经有channel参数的链接，避免重复添加
+
                 if (link.href && !link.href.includes('channel=')) {
                     const url = new URL(link.href);
                     url.searchParams.set('channel', window.channel);
