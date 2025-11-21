@@ -1,4 +1,4 @@
-// 从 detailgg.js 获取的广告配置 - 自动生成于 2025/10/14 14:34:43
+// 从 detailgg.js 获取的广告配置 - 自动生成于 2025/10/25 10:36:42
 window.bannerAdList = [
   {
     "id": "div-gpt-ad-1760165017914-0",
@@ -12,7 +12,7 @@ window.bannerAdList = [
 ];
 console.log('📋 已加载 ' + window.bannerAdList.length + ' 个广告配置');
 
-// 从 homegg.js 获取的首页广告配置 - 自动生成于 2025/10/14 14:34:43
+// 从 homegg.js 获取的首页广告配置 - 自动生成于 2025/10/25 10:36:42
 window.bannerAdListbyhome = [
   {
     "id": "div-gpt-ad-1760165076901-0",
@@ -44,7 +44,7 @@ window.bannerAdListbyhome = [
 ];
 console.log('🏠 已加载 ' + window.bannerAdListbyhome.length + ' 个首页广告配置');
 
-const urlParams = new URLSearchParams(window.location.search);
+
 if (urlParams.has("channel")) {
   window.channel = urlParams.get("channel");
 }
